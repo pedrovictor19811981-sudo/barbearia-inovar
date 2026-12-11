@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia Inovar - Agendamentos (Teste)</title>
+  <style>
+    :root {
+      --bg-primary: #070d1f;
+      --bg-secondary: #0f1b3d;
+      --bg-card: #162654;
+      --bg-input: #0b142e;
+      --border-color: #263f85;
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.7rem;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-role {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #10b981;
+      color: #070d1f;
+    }
+
+    .next-client-banner {
+      background: linear-gradient(90deg, #162654, #1e3a8a);
+      border: 1px solid #3b82f6;
+      border-left: 6px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .next-client-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .next-client-info {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .next-client-sub {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary { background-color: var(--accent); }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+    }
+    .btn-outline:hover { background-color: var(--bg-card); }
+    .btn-active-filter {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-success { background-color: var(--success); }
+    .btn-danger { background-color: var(--danger); }
+    .btn-warning { background-color: var(--warning); color: #070d1f; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    input, select {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
+
+    .time-fixed-box {
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2px 6px;
+      gap: 4px;
+    }
+
+    .time-fixed-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .time-fixed-box input {
+      border: none;
+      background: transparent;
+      width: 46px;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .time-colon {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .time-fixed-box select {
+      border: none;
+      background-color: var(--bg-card);
+      padding: 6px 8px;
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    .availability-box {
+      margin-top: 16px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .availability-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .availability-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .conflict-alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: rgba(239, 68, 68, 0.18);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .ok-alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--success);
+      color: #a7f3d0;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slot-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .slot-free {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .slot-free:hover {
+      background-color: rgba(16, 185, 129, 0.34);
+    }
+
+    .slot-busy {
+      background-color: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger);
+      color: #fca5a5;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .day-group {
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .day-group-header {
+      background-color: var(--bg-card);
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(38, 63, 133, 0.5);
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background-color: rgba(11, 20, 46, 0.7);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: rgba(38, 63, 133, 0.25);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .st-agendado { background-color: rgba(59, 130, 246, 0.25); color: #93c5fd; border: 1px solid #3b82f6; }
+    .st-concluido { background-color: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid #10b981; }
+    .st-faltou { background-color: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid #ef4444; }
+    .st-cancelado { background-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; border: 1px solid #94a3b8; }
+
+    .actions-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .saved-clients-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .client-chip {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .client-chip button {
+      background: transparent;
+      color: #fca5a5;
+      padding: 0 2px;
+      font-size: 0.85rem;
+    }
+
+    .hidden { display: none !important; }
+    .empty-msg {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>💈 BARBEARIA INOVAR</h1>
+        <span>Controle de Agendamentos • Modo Teste Livre</span>
+      </div>
+
+      <div class="auth-bar">
+        <span class="badge-role">Edição Livre (Sem Senha)</span>
+      </div>
+    </header>
+
+    <section class="next-client-banner" id="nextClientBanner">
+      <div>
+        <div class="next-client-label">⏭️ Próximo Cliente</div>
+        <div class="next-client-info" id="nextClientMain">Nenhum cliente pendente no momento</div>
+      </div>
+      <div class="next-client-sub" id="nextClientSub">Agenda livre</div>
+    </section>
+
+    <section id="formPanel" class="panel">
+      <div class="panel-title">
+        <span id="formTitle">➕ Novo Agendamento</span>
+        <button type="button" id="btnCancelEdit" class="btn-outline btn-sm hidden">Cancelar Edição</button>
+      </div>
+
+      <form id="bookingForm">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="clientName">Nome do Cliente *</label>
+            <input type="text" id="clientName" list="savedClientsDatalist" placeholder="Digite ou selecione..." autocomplete="off" required />
+            <datalist id="savedClientsDatalist"></datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingDate">Data *</label>
+            <input type="date" id="bookingDate" required />
+          </div>
+
+          <div class="form-group">
+            <label>Horário (AM / PM) *</label>
+            <div class="time-fixed-box">
+              <input type="text" id="bookingHour" placeholder="11" maxlength="2" inputmode="numeric" required />
+              <span class="time-colon">:</span>
+              <input type="text" id="bookingMinute" placeholder="00" maxlength="2" inputmode="numeric" required />
+              <select id="bookingPeriod">
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceType">Serviço / Observação</label>
+            <input type="text" id="serviceType" placeholder="Ex: Corte + Barba" />
+          </div>
+
+          <div class="form-group">
+            <label for="bookingStatus">Status</label>
+            <select id="bookingStatus">
+              <option value="Agendado">Agendado</option>
+              <option value="Concluído">Concluído</option>
+              <option value="Faltou">Faltou</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="availability-box">
+          <div class="availability-header">
+            <span class="availability-title">🕒 Verificar Horários Disponíveis</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="btnCheckAvailability" class="btn-outline btn-sm">🔍 Verificar Horários Disponíveis</button>
+              <button type="button" id="btnToggleSlots" class="btn-outline btn-sm">Ver Grade do Dia</button>
+            </div>
+          </div>
+          <div id="conflictStatusBox"></div>
+          <div id="slotsContainer" class="slots-grid hidden"></div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 400;">
+            <input type="checkbox" id="saveClientCheck" checked style="width: 16px; height: 16px;" />
+            Salvar nome deste cliente na lista rápida
+          </label>
+          <button type="submit" class="btn-primary" id="btnSubmitForm">Salvar Agendamento</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span id="agendaHeading">📅 Agenda do Dia</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-controls">
+          <input type="date" id="filterDate" title="Escolher Data" />
+          <button type="button" id="btnToday" class="btn-outline btn-sm btn-active-filter">Hoje</button>
+          <button type="button" id="btnShowAll" class="btn-outline btn-sm">Mostrar Todos (Por Dia)</button>
+          <input type="text" id="filterSearch" placeholder="Filtrar nome..." />
+        </div>
+
+        <div class="stats" id="statsBar"></div>
+      </div>
+
+      <div id="scheduleContainer"></div>
+    </section>
+
+    <section id="toolsPanel" class="panel">
+      <div class="panel-title">
+        <span>🛠️ Ferramentas & Lista Rápida de Clientes</span>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" id="btnExport" class="btn-outline btn-sm">⬇️ Exportar Backup (.json)</button>
+        <button type="button" id="btnClearAll" class="btn-danger btn-sm">🗑️ Limpar Todos os Dados</button>
+      </div>
+
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color);">
+        <label>Clientes Salvos na Lista Rápida (<span id="savedClientsCount">0</span>):</label>
+        <div class="saved-clients-list" id="savedClientsAdminList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const STANDARD_SLOTS = [
+        { time: '08:00', period: 'AM' }, { time: '08:30', period: 'AM' },
+        { time: '09:00', period: 'AM' }, { time: '09:30', period: 'AM' },
+        { time: '10:00', period: 'AM' }, { time: '10:30', period: 'AM' },
+        { time: '11:00', period: 'AM' }, { time: '11:30', period: 'AM' },
+        { time: '12:00', period: 'PM' }, { time: '12:30', period: 'PM' },
+        { time: '01:00', period: 'PM' }, { time: '01:30', period: 'PM' },
+        { time: '02:00', period: 'PM' }, { time: '02:30', period: 'PM' },
+        { time: '03:00', period: 'PM' }, { time: '03:30', period: 'PM' },
+        { time: '04:00', period: 'PM' }, { time: '04:30', period: 'PM' },
+        { time: '05:00', period: 'PM' }, { time: '05:30', period: 'PM' },
+        { time: '06:00', period: 'PM' }, { time: '06:30', period: 'PM' },
+        { time: '07:00', period: 'PM' }, { time: '07:30', period: 'PM' },
+        { time: '08:00', period: 'PM' }
+      ];
+
+      function safeGetStorage(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {}
+      }
+
+      let viewMode = 'day';
+      let showSlotsGrid = false;
+      let bookings = safeGetStorage('inovar_bookings', []);
+      let savedClients = safeGetStorage('inovar_clients', []);
+
+      function getTodayISO() {
+        const now = new Date();
+        const offset = now.getTimezoneOffset();
+        const local = new Date(now.getTime() - (offset * 60 * 1000));
+        return local.toISOString().split('T')[0];
+      }
+
+      document.getElementById('bookingDate').value = getTodayISO();
+      document.getElementById('filterDate').value = getTodayISO();
+
+      function saveToStorage() {
+        safeSetStorage('inovar_bookings', bookings);
+      }
+
+      function saveClientsToStorage() {
+        safeSetStorage('inovar_clients', savedClients);
+        refreshClientDatalist();
+      }
+
+      function refreshClientDatalist() {
+        const datalist = document.getElementById('savedClientsDatalist');
+        savedClients.sort((a, b) => a.localeCompare(b));
+        datalist.innerHTML = savedClients.map(name => `<option value="${name}"></option>`).join('');
+
+        const countEl = document.getElementById('savedClientsCount');
+        const listEl = document.getElementById('savedClientsAdminList');
+        if (countEl && listEl) {
+          countEl.textContent = savedClients.length;
+          listEl.innerHTML = savedClients.length === 0
+            ? '<span style="font-size:0.82rem; color:var(--text-secondary);">Nenhum cliente salvo ainda.</span>'
+            : savedClients.map((name, idx) => `
+                <span class="client-chip">
+                  ${name}
+                  <button type="button" data-remove-client="${idx}" title="Remover da lista">✖</button>
+                </span>
+              `).join('');
+        }
+      }
+
+      document.getElementById('savedClientsAdminList').addEventListener('click', function(e) {
+        const idx = e.target.getAttribute('data-remove-client');
+        if (idx !== null) {
+          savedClients.splice(parseInt(idx, 10), 1);
+          saveClientsToStorage();
+        }
+      });
+
+      const hourInput = document.getElementById('bookingHour');
+      const minInput = document.getElementById('bookingMinute');
+      const periodSelect = document.getElementById('bookingPeriod');
+      const dateInput = document.getElementById('bookingDate');
+      const statusSelect = document.getElementById('bookingStatus');
+
+      hourInput.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length === 2) {
+          let h = parseInt(this.value, 10);
+          if (h > 12 || h === 0) this.value = '12';
+          minInput.focus();
+        }
+        checkAvailabilityUI(false);
+      });
+
+      hourInput.addEventListener('blur', function() {
+        if (!this.value) return;
+        let num = parseInt(this.value, 10);
+        if (isNaN(num) || num > 12 || num === 0) num = 12;
+        this.value = String(num).padStart(2, '0');
+        checkAvailabilityUI(false);
+      });
+
+      minInput.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '');
+        if (this.value.length === 2) {
+          let m = parseInt(this.value, 10);
+          if (m > 59) this.value = '59';
+        }
+        checkAvailabilityUI(false);
+      });
+
+      minInput.addEventListener('blur', function() {
+        if (!this.value) return;
+        let num = parseInt(this.value, 10);
+        if (isNaN(num)) num = 0;
+        if (num > 59) num = 59;
+        this.value = String(num).padStart(2, '0');
+        checkAvailabilityUI(false);
+      });
+
+      periodSelect.addEventListener('change', function() {
+        checkAvailabilityUI(false);
+      });
+
+      dateInput.addEventListener('change', function() {
+        checkAvailabilityUI(false);
+      });
+
+      statusSelect.addEventListener('change', function() {
+        checkAvailabilityUI(false);
+      });
+
+      function toMinutes24(timeStr, period) {
+        const parts = (timeStr || '12:00').split(':');
+        let h = parseInt(parts[0], 10) || 12;
+        let m = parseInt(parts[1], 10) || 0;
+        if (period === 'AM') {
+          if (h === 12) h = 0;
+        } else {
+          if (h !== 12) h += 12;
+        }
+        return h * 60 + m;
+      }
+
+      function getFormMinutes24() {
+        const hVal = hourInput.value.trim();
+        if (!hVal) return null;
+        let h = parseInt(hVal, 10);
+        if (isNaN(h) || h < 1 || h > 12) return null;
+        let m = parseInt(minInput.value.trim() || '0', 10);
+        if (isNaN(m) || m < 0 || m > 59) return null;
+        const formatted = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        return toMinutes24(formatted, periodSelect.value);
+      }
+
+      function findConflictingBooking(dateStr, mins24, ignoreId, candidateStatus) {
+        if (!dateStr || mins24 === null) return null;
+        if (candidateStatus === 'Cancelado') return null;
+
+        return bookings.find(b => {
+          if (ignoreId && b.id === ignoreId) return false;
+          if (b.date !== dateStr) return false;
+          if (b.status === 'Cancelado') return false;
+          return toMinutes24(b.time, b.period) === mins24;
+        }) || null;
+      }
+
+      function renderSlotsGrid(dateStr, ignoreId) {
+        const slotsEl = document.getElementById('slotsContainer');
+        if (!showSlotsGrid) {
+          slotsEl.classList.add('hidden');
+          return;
+        }
+        slotsEl.classList.remove('hidden');
+
+        if (!dateStr) {
+          slotsEl.innerHTML = '<span style="font-size:0.82rem; color:var(--text-secondary);">Escolha uma data primeiro.</span>';
+          return;
+        }
+
+        const currentMins = getFormMinutes24();
+
+        slotsEl.innerHTML = STANDARD_SLOTS.map(slot => {
+          const slotMins = toMinutes24(slot.time, slot.period);
+          const conflict = findConflictingBooking(dateStr, slotMins, ignoreId, 'Agendado');
+          const isSelected = currentMins === slotMins;
+
+          if (conflict) {
+            return `<button type="button" class="slot-btn slot-busy" disabled title="Ocupado: ${conflict.clientName} (${conflict.status})">❌ ${slot.time} ${slot.period} • ${conflict.clientName}</button>`;
+          }
+          const activeStyle = isSelected ? 'box-shadow: 0 0 0 2px #ffffff;' : '';
+          return `<button type="button" class="slot-btn slot-free" style="${activeStyle}" data-slot-time="${slot.time}" data-slot-period="${slot.period}">✅ ${slot.time} ${slot.period}</button>`;
+        }).join('');
+      }
+
+      document.getElementById('slotsContainer').addEventListener('click', function(e) {
+        const btn = e.target.closest('button[data-slot-time]');
+        if (!btn) return;
+        const [h, m] = btn.getAttribute('data-slot-time').split(':');
+        const per = btn.getAttribute('data-slot-period');
+        hourInput.value = h;
+        minInput.value = m;
+        periodSelect.value = per;
+        checkAvailabilityUI(true);
+      });
+
+      document.getElementById('btnCheckAvailability').addEventListener('click', function() {
+        checkAvailabilityUI(true);
+      });
+
+      document.getElementById('btnToggleSlots').addEventListener('click', function() {
+        showSlotsGrid = !showSlotsGrid;
+        this.textContent = showSlotsGrid ? 'Ocultar Grade do Dia' : 'Ver Grade do Dia';
+        checkAvailabilityUI(false);
+      });
+
+      function checkAvailabilityUI(forceShowMessage) {
+        const box = document.getElementById('conflictStatusBox');
+        const dateStr = dateInput.value;
+        const editId = document.getElementById('editId').value;
+        const candidateStatus = statusSelect.value;
+        const mins24 = getFormMinutes24();
+
+        renderSlotsGrid(dateStr, editId);
+
+        if (!dateStr || mins24 === null) {
+          if (forceShowMessage) {
+            box.innerHTML = `<div class="conflict-alert">⚠️ Informe uma data e um horário válido (01 a 12 e minutos 00 a 59) para verificar.</div>`;
+          } else {
+            box.innerHTML = '';
+          }
+          return false;
+        }
+
+        const conflict = findConflictingBooking(dateStr, mins24, editId, candidateStatus);
+        const hDisp = hourInput.value.trim().padStart(2, '0');
+        const mDisp = (minInput.value.trim() || '00').padStart(2, '0');
+        const perDisp = periodSelect.value;
+
+        if (conflict) {
+          box.innerHTML = `<div class="conflict-alert">🚫 Conflito de horário! Já existe cliente agendado em <strong>${formatDateBR(dateStr)}</strong> às <strong>${hDisp}:${mDisp} ${perDisp}</strong>: <strong>${conflict.clientName}</strong> (${conflict.status}). Escolha outro horário.</div>`;
+          return true;
+        } else {
+          if (forceShowMessage || hDisp) {
+            box.innerHTML = `<div class="ok-alert">✅ Horário disponível em <strong>${formatDateBR(dateStr)}</strong> às <strong>${hDisp}:${mDisp} ${perDisp}</strong>.</div>`;
+          } else {
+            box.innerHTML = '';
+          }
+          return false;
+        }
+      }
+
+      document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const editId = document.getElementById('editId').value;
+        const clientName = document.getElementById('clientName').value.trim();
+        const date = document.getElementById('bookingDate').value;
+        const hourVal = hourInput.value.trim();
+        const minVal = minInput.value.trim() || '00';
+
+        if (!clientName || !date || !hourVal) {
+          alert('Preencha Nome, Data e Hora.');
+          return;
+        }
+
+        const time = `${hourVal.padStart(2, '0')}:${minVal.padStart(2, '0')}`;
+        const period = periodSelect.value;
+        const service = document.getElementById('serviceType').value.trim() || '-';
+        const status = statusSelect.value;
+        const shouldSaveClient = document.getElementById('saveClientCheck').checked;
+
+        const mins24 = toMinutes24(time, period);
+        const conflict = findConflictingBooking(date, mins24, editId, status);
+        if (conflict) {
+          checkAvailabilityUI(true);
+          alert(`Conflito de horário! Já existe agendamento em ${formatDateBR(date)} às ${time} ${period} para ${conflict.clientName}.`);
+          return;
+        }
+
+        if (shouldSaveClient && clientName) {
+          const exists = savedClients.some(c => c.toLowerCase() === clientName.toLowerCase());
+          if (!exists) {
+            savedClients.push(clientName);
+            saveClientsToStorage();
+          }
+        }
+
+        if (editId) {
+          const idx = bookings.findIndex(b => b.id === editId);
+          if (idx !== -1) {
+            bookings[idx] = { ...bookings[idx], clientName, date, time, period, service, status };
+          }
+        } else {
+          bookings.push({
+            id: Date.now().toString(),
+            clientName,
+            date,
+            time,
+            period,
+            service,
+            status
+          });
+        }
+
+        saveToStorage();
+        resetForm();
+        renderSchedule();
+      });
+
+      document.getElementById('scheduleContainer').addEventListener('click', function(e) {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+        if (!id || !action) return;
+
+        if (action === 'concluido') {
+          const item = bookings.find(b => b.id === id);
+          if (item) { item.status = 'Concluído'; saveToStorage(); renderSchedule(); checkAvailabilityUI(false); }
+        } else if (action === 'faltou') {
+          const item = bookings.find(b => b.id === id);
+          if (item) { item.status = 'Faltou'; saveToStorage(); renderSchedule(); checkAvailabilityUI(false); }
+        } else if (action === 'edit') {
+          const item = bookings.find(b => b.id === id);
+          if (!item) return;
+          const [h, m] = (item.time || '09:00').split(':');
+          document.getElementById('editId').value = item.id;
+          document.getElementById('clientName').value = item.clientName;
+          document.getElementById('bookingDate').value = item.date;
+          hourInput.value = h;
+          minInput.value = m;
+          periodSelect.value = item.period;
+          document.getElementById('serviceType').value = item.service === '-' ? '' : item.service;
+          statusSelect.value = item.status;
+
+          document.getElementById('formTitle').textContent = '✏️ Editando Agendamento';
+          document.getElementById('btnSubmitForm').textContent = 'Atualizar Registro';
+          document.getElementById('btnCancelEdit').classList.remove('hidden');
+          checkAvailabilityUI(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (action === 'delete') {
+          if (confirm('Tem certeza que deseja excluir este agendamento permanentemente?')) {
+            bookings = bookings.filter(b => b.id !== id);
+            saveToStorage();
+            renderSchedule();
+            checkAvailabilityUI(false);
+          }
+        }
+      });
+
+      function resetForm() {
+        document.getElementById('bookingForm').reset();
+        document.getElementById('editId').value = '';
+        dateInput.value = document.getElementById('filterDate').value || getTodayISO();
+        document.getElementById('saveClientCheck').checked = true;
+        document.getElementById('formTitle').textContent = '➕ Novo Agendamento';
+        document.getElementById('btnSubmitForm').textContent = 'Salvar Agendamento';
+        document.getElementById('btnCancelEdit').classList.add('hidden');
+        document.getElementById('conflictStatusBox').innerHTML = '';
+        renderSlotsGrid(dateInput.value, '');
+      }
+
+      document.getElementById('btnCancelEdit').addEventListener('click', resetForm);
+
+      document.getElementById('btnExport').addEventListener('click', function() {
+        const payload = { bookings, savedClients };
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+        const dl = document.createElement('a');
+        dl.setAttribute("href", dataStr);
+        dl.setAttribute("download", "backup-barbearia-inovar.json");
+        dl.click();
+      });
+
+      document.getElementById('btnClearAll').addEventListener('click', function() {
+        if (confirm('ATENÇÃO: Isso vai apagar TODOS os agendamentos salvos. Continuar?')) {
+          bookings = [];
+          saveToStorage();
+          renderSchedule();
+          checkAvailabilityUI(false);
+        }
+      });
+
+      document.getElementById('filterDate').addEventListener('change', function() {
+        viewMode = 'day';
+        renderSchedule();
+      });
+
+      document.getElementById('btnToday').addEventListener('click', function() {
+        viewMode = 'day';
+        document.getElementById('filterDate').value = getTodayISO();
+        document.getElementById('filterSearch').value = '';
+        renderSchedule();
+      });
+
+      document.getElementById('btnShowAll').addEventListener('click', function() {
+        viewMode = 'all';
+        renderSchedule();
+      });
+
+      document.getElementById('filterSearch').addEventListener('input', renderSchedule);
+
+      function updateFilterButtons() {
+        const btnToday = document.getElementById('btnToday');
+        const btnAll = document.getElementById('btnShowAll');
+        const heading = document.getElementById('agendaHeading');
+        const selectedDate = document.getElementById('filterDate').value;
+
+        if (viewMode === 'all') {
+          btnAll.classList.add('btn-active-filter');
+          btnToday.classList.remove('btn-active-filter');
+          heading.textContent = '📅 Todos os Agendamentos (Agrupados por Dia)';
+        } else {
+          btnAll.classList.remove('btn-active-filter');
+          if (selectedDate === getTodayISO()) {
+            btnToday.classList.add('btn-active-filter');
+            heading.textContent = `📅 Agenda de Hoje (${formatDateBR(selectedDate)})`;
+          } else {
+            btnToday.classList.remove('btn-active-filter');
+            heading.textContent = `📅 Agenda do Dia (${formatDateBR(selectedDate)})`;
+          }
+        }
+      }
+
+      function formatDateBR(isoDate) {
+        if (!isoDate) return '-';
+        const [y, m, d] = isoDate.split('-');
+        return `${d}/${m}/${y}`;
+      }
+
+      function getStatusClass(status) {
+        switch (status) {
+          case 'Concluído': return 'st-concluido';
+          case 'Faltou': return 'st-faltou';
+          case 'Cancelado': return 'st-cancelado';
+          default: return 'st-agendado';
+        }
+      }
+
+      function updateNextClientBanner() {
+        const today = getTodayISO();
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+        const upcoming = bookings
+          .filter(b => b.status === 'Agendado' && b.date >= today)
+          .sort((a, b) => {
+            if (a.date !== b.date) return a.date.localeCompare(b.date);
+            return toMinutes24(a.time, a.period) - toMinutes24(b.time, b.period);
+          });
+
+        const mainEl = document.getElementById('nextClientMain');
+        const subEl = document.getElementById('nextClientSub');
+
+        if (upcoming.length === 0) {
+          mainEl.textContent = 'Nenhum cliente aguardando atendimento';
+          subEl.textContent = 'Todos os horários concluídos ou agenda livre';
+          return;
+        }
+
+        let next = upcoming.find(b => b.date === today && toMinutes24(b.time, b.period) >= currentMinutes - 15) || upcoming[0];
+
+        const diaTexto = next.date === today ? 'Hoje' : formatDateBR(next.date);
+        mainEl.textContent = `Próximo cliente será às ${next.time} ${next.period} — ${next.clientName}`;
+        subEl.textContent = `Data: ${diaTexto} • Serviço: ${next.service}`;
+      }
+
+      function buildRowsHTML(items) {
+        return items.map(item => {
+          const actionButtons = `
+            <button type="button" class="btn-success btn-sm" data-id="${item.id}" data-action="concluido">✔ Concluído</button>
+            <button type="button" class="btn-danger btn-sm" data-id="${item.id}" data-action="faltou">✖ Faltou</button>
+            <button type="button" class="btn-warning btn-sm" data-id="${item.id}" data-action="edit" title="Editar agendamento">✏️ Editar</button>
+            <button type="button" class="btn-outline btn-sm" data-id="${item.id}" data-action="delete" title="Excluir agendamento">🗑️ Excluir</button>
+          `;
+
+          return `
+            <tr>
+              <td><strong>${item.time} ${item.period}</strong></td>
+              <td><strong>${item.clientName}</strong></td>
+              <td>${item.service}</td>
+              <td><span class="status-pill ${getStatusClass(item.status)}">${item.status}</span></td>
+              <td>
+                <div class="actions-cell">${actionButtons}</div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSchedule() {
+        updateNextClientBanner();
+        updateFilterButtons();
+
+        const container = document.getElementById('scheduleContainer');
+        const fDate = document.getElementById('filterDate').value;
+        const fSearch = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+        let filtered = bookings.filter(b => {
+          const matchDate = viewMode === 'all' ? true : (!fDate || b.date === fDate);
+          const matchName = !fSearch || b.clientName.toLowerCase().includes(fSearch);
+          return matchDate && matchName;
+        });
+
+        filtered.sort((a, b) => {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return toMinutes24(a.time, a.period) - toMinutes24(b.time, b.period);
+        });
+
+        const total = filtered.length;
+        const agendados = filtered.filter(b => b.status === 'Agendado').length;
+        const concluidos = filtered.filter(b => b.status === 'Concluído').length;
+        const faltas = filtered.filter(b => b.status === 'Faltou').length;
+
+        document.getElementById('statsBar').innerHTML = `
+          <div class="stat-box">Total: <strong>${total}</strong></div>
+          <div class="stat-box">Agendados: <strong style="color:#93c5fd">${agendados}</strong></div>
+          <div class="stat-box">Concluídos: <strong style="color:#6ee7b7">${concluidos}</strong></div>
+          <div class="stat-box">Faltas: <strong style="color:#fca5a5">${faltas}</strong></div>
+        `;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-msg">Nenhum agendamento encontrado para este filtro.</div>`;
+          return;
+        }
+
+        const groupedByDate = {};
+        filtered.forEach(item => {
+          if (!groupedByDate[item.date]) groupedByDate[item.date] = [];
+          groupedByDate[item.date].push(item);
+        });
+
+        const dates = Object.keys(groupedByDate).sort();
+
+        container.innerHTML = dates.map(dateKey => {
+          const dayItems = groupedByDate[dateKey];
+          const isToday = dateKey === getTodayISO();
+          const labelDia = isToday ? `${formatDateBR(dateKey)} (Hoje)` : formatDateBR(dateKey);
+
+          return `
+            <div class="day-group">
+              <div class="day-group-header">
+                <span>📆 ${labelDia}</span>
+                <span style="font-size:0.82rem; color:var(--text-secondary);">${dayItems.length} cliente(s)</span>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Horário</th>
+                      <th>Cliente</th>
+                      <th>Serviço / Obs</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${buildRowsHTML(dayItems)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      refreshClientDatalist();
+      renderSchedule();
+    });
+  </script>
+</body>
+</html>
